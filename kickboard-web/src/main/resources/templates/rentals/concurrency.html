@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'concurrency', '/rentals/concurrency', ~{::main})}">
+<head><title>동시 대여 테스트</title></head>
+<body>
+<main>
+    <div class="page-heading"><div>
+        <h1>동시 대여 테스트</h1>
+        <p>두 회원이 같은 킥보드의 대여를 동시에 시도할 때 행 잠금이 어떻게 동작하는지 확인하세요.</p>
+    </div></div>
+    <section class="card" aria-labelledby="test-title">
+        <div class="card-header"><h2 id="test-title">테스트 설정</h2><span class="badge badge-blue">SELECT … FOR UPDATE</span></div>
+        <form class="filter-bar" th:action="@{/rentals/concurrency}" method="post">
+            <label class="grow">대여 가능 킥보드
+                <select name="deviceId" required>
+                    <option value="">기기 선택</option>
+                    <option th:each="board : ${kickboards}" th:value="${board.deviceId}" th:text="|${board.deviceId} · ${board.modelName}|"></option>
+                </select>
+            </label>
+            <label>회원 1
+                <select name="member1" required>
+                    <option value="">회원 선택</option>
+                    <option th:each="member : ${members}" th:value="${member.memberId}" th:text="|${member.name} (${member.memberId})|"
+                            th:selected="${member.memberId == member1}"></option>
+                </select>
+            </label>
+            <label>회원 2
+                <select name="member2" required>
+                    <option value="">회원 선택</option>
+                    <option th:each="member : ${members}" th:value="${member.memberId}" th:text="|${member.name} (${member.memberId})|"
+                            th:selected="${member.memberId == member2}"></option>
+                </select>
+            </label>
+            <button class="button" type="submit" th:disabled="${#lists.isEmpty(kickboards) or #lists.size(members) &lt; 2}">테스트 실행</button>
+        </form>
+        <p class="card-note" th:if="${#lists.isEmpty(kickboards) or #lists.size(members) &lt; 2}">
+            대여 가능한 기기 한 대와 서로 다른 회원 두 명이 필요합니다.
+        </p>
+        <p class="card-note">성공한 스레드의 대여가 실제로 기록되며 기기 상태가 바뀝니다.</p>
+    </section>
+    <section class="card section-gap" aria-labelledby="attempt-title" th:if="${testResult != null}">
+        <div class="card-header">
+            <h2 id="attempt-title" th:text="|테스트 결과 · ${testResult.deviceId}|"></h2>
+            <div class="inline-form">최종 기기상태
+                <span class="badge" th:data-status="${testResult.finalKickboardStatus}" th:text="${testResult.finalKickboardStatus ?: '확인할 수 없음'}"></span>
+            </div>
+        </div>
+        <div class="card-body money-grid">
+            <article class="money-card" th:each="attempt, loop : ${testResult.attempts}">
+                <div class="money-heading">
+                    <h3 th:text="|스레드 ${loop.count} · ${attempt.memberId}|"></h3>
+                    <span class="badge" th:classappend="${attempt.success ? 'badge-green' : 'badge-red'}" th:text="${attempt.success ? '성공' : '실패'}"></span>
+                </div>
+                <p th:text="${attempt.message}"></p>
+                <p class="mono" th:if="${attempt.rentalId != null}" th:text="|대여번호 #${attempt.rentalId}|"></p>
+            </article>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="kickboardFields">
+    <label>모델명 <input type="text" th:field="*{modelName}" maxlength="30" required></label>
+    <label>제조일 <input type="date" th:field="*{manufactureDate}"></label>
+    <label>배터리 잔량 (%) <input type="number" th:field="*{batteryLevel}" min="0" max="100" required></label>
+    <label>누적 주행거리 (km) <input type="number" th:field="*{cumulativeDistance}" min="0" step="any"></label>
+    <label>위도 <input type="number" th:field="*{latitude}" step="any" required></label>
+    <label>경도 <input type="number" th:field="*{longitude}" step="any" required></label>
+    <label>기기상태
+        <select th:field="*{status}">
+            <option value="">기본값 · 대여가능</option>
+            <option th:each="option : ${kickboardStatuses}" th:value="${option}" th:text="${option}"></option>
+        </select>
+    </label>
+</th:block>
+<form th:fragment="payment(paymentId, rentalId, returnTo)" class="inline-form" method="post"
+      th:action="@{/payments/{id}/pay(id=${paymentId})}">
+    <input type="hidden" name="rentalId" th:value="${rentalId}">
+    <input type="hidden" name="returnTo" th:value="${returnTo}">
+    <select name="paymentMethod" th:aria-label="|대여번호 ${rentalId} 결제수단|">
+        <option>신용카드</option>
+        <option>카카오페이</option>
+        <option>네이버페이</option>
+        <option>토스페이</option>
+    </select>
+    <button type="submit" class="button button-outline button-small">결제완료</button>
+</form>
+<form th:fragment="fine(fineId, rentalId, returnTo)" class="inline-form" method="post"
+      th:action="@{/fines/{id}/pay(id=${fineId})}">
+    <input type="hidden" name="rentalId" th:value="${rentalId}">
+    <input type="hidden" name="returnTo" th:value="${returnTo}">
+    <button type="submit" class="button button-outline button-small">납부</button>
+</form>
+</body>
+</html>

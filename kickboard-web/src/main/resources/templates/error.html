@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'none', '/kickboards', ~{::main})}">
+<head><title>오류 안내</title></head>
+<body>
+<main>
+    <div class="page-heading"><div><h1>오류 안내</h1></div></div>
+    <section class="card narrow" aria-labelledby="error-title">
+        <div class="card-body stack">
+            <div class="alert alert-error" role="alert">
+                <strong id="error-title" th:text="|오류 ${errorStatus ?: status ?: '발생'}|">오류 발생</strong>
+                <p th:text="${errorDetail ?: '요청 경로를 확인하고 다시 시도해 주세요.'}"></p>
+            </div>
+            <div class="form-actions"><a class="button" th:href="@{/kickboards}">킥보드 찾기로 돌아가기</a></div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

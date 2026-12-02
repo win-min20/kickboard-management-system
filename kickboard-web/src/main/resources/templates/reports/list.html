@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'reports', '/reports', ~{::main})}">
+<head><title>신고 관리</title></head>
+<body>
+<main>
+    <div class="page-heading"><div>
+        <h1>신고 관리</h1>
+        <p>신고를 등록하고 처리상태와 첨부사진 수를 확인하세요.</p>
+    </div></div>
+    <div class="management-grid">
+        <section class="card" aria-labelledby="reports-title">
+            <div class="card-header"><h2 id="reports-title">신고 목록 <span class="count" th:text="${#lists.size(reports)}">0</span></h2></div>
+            <form class="filter-bar" method="get" th:action="@{/reports}">
+                <label class="grow">신고 검색 <input type="search" name="keyword" th:value="${keyword}" placeholder="유형, 내용, 회원 또는 기기 ID"></label>
+                <label>처리상태
+                    <select name="status">
+                        <option value="">전체 상태</option>
+                        <option th:each="option : ${reportStatuses}" th:value="${option}" th:text="${option}" th:selected="${option == status}"></option>
+                    </select>
+                </label>
+                <button type="submit" class="button">검색</button>
+            </form>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="신고 목록">
+                <table>
+                    <thead><tr><th scope="col">신고</th><th scope="col">내용</th><th scope="col">첨부사진</th><th scope="col">처리상태</th><th scope="col">관리</th></tr></thead>
+                    <tbody>
+                    <tr th:each="report : ${reports}">
+                        <th scope="row">
+                            <span th:text="|#${report.reportId} · ${report.reportType}|"></span>
+                            <span class="subtext mono" th:text="|${report.memberId} · ${report.deviceId}|"></span>
+                            <span class="subtext date" th:text="${report.reportedAt == null ? '—' : #temporals.format(report.reportedAt, 'yyyy.MM.dd HH:mm')}"></span>
+                        </th>
+                        <td class="report-content" th:text="${report.content}"></td>
+                        <td th:text="|${report.photoCount}장|"></td>
+                        <td>
+                            <span class="badge" th:data-status="${report.status}" th:text="${report.status}"></span>
+                            <form class="inline-form status-form" method="post" th:action="@{/reports/{id}/status(id=${report.reportId})}">
+                                <select name="status" th:aria-label="|신고 ${report.reportId} 처리상태|">
+                                    <option th:each="option : ${reportStatuses}" th:value="${option}"
+                                            th:text="${option}" th:selected="${option == report.status}"></option>
+                                </select>
+                                <button type="submit" class="button button-outline button-small">변경</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form method="post" th:action="@{/reports/{id}/delete(id=${report.reportId})}"
+                                  onsubmit="return confirm('신고와 첨부사진을 삭제할까요?');">
+                                <button type="submit" class="button button-danger button-small" th:aria-label="|신고 ${report.reportId} 삭제|">삭제</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(reports)}"><td colspan="5" class="empty">검색 결과가 없습니다.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="card-note">신고를 삭제하면 첨부사진이 같은 JDBC 트랜잭션에서 함께 삭제됩니다.</p>
+        </section>
+        <section class="card" aria-labelledby="new-report-title">
+            <div class="card-header"><h2 id="new-report-title">신규 신고 등록</h2></div>
+            <form class="card-body form-grid" method="post" th:action="@{/reports}" th:object="${reportForm}">
+                <label>신고 회원
+                    <select th:field="*{memberId}" required>
+                        <option value="">회원 선택</option>
+                        <option th:each="member : ${members}" th:value="${member.memberId}" th:text="|${member.name} (${member.memberId})|"></option>
+                    </select>
+                </label>
+                <label>신고 기기
+                    <select th:field="*{deviceId}" required>
+                        <option value="">기기 선택</option>
+                        <option th:each="board : ${kickboards}" th:value="${board.deviceId}" th:text="|${board.deviceId} · ${board.modelName}|"></option>
+                    </select>
+                </label>
+                <label class="full">신고유형 <input type="text" th:field="*{reportType}" maxlength="20" required></label>
+                <label class="full">신고내용 <textarea th:field="*{content}" maxlength="1000" rows="5" required></textarea></label>
+                <div class="form-actions full"><button type="submit" class="button">등록</button></div>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

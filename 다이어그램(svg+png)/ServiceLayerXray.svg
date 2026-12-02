@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 23.0.5, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="레이어_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" viewBox="0 0 709 452" style="enable-background:new 0 0 709 452;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#C0C0C0;fill-opacity:0.2;}
+	.st1{fill:#FFF3BB;}
+	.st2{fill:none;stroke:#000000;stroke-miterlimit:10;}
+	.st3{font-family:'SometypeMono-Bold';}
+	.st4{font-size:13px;}
+	.st5{font-family:'SometypeMono-Regular';}
+	.st6{enable-background:new    ;}
+	.st7{font-family:'NanumSquareOTFR-KSCpc-EUC-H';}
+</style>
+<g>
+	<g>
+		<rect x="17" y="17" class="st0" width="275.2" height="15"/>
+	</g>
+	<g>
+		<rect x="17" y="31" class="st0" width="688" height="418"/>
+	</g>
+	<g>
+		<rect x="10" y="25" class="st1" width="688" height="417"/>
+	</g>
+	<g>
+		<path class="st2" d="M10,25h688v417H10V25z"/>
+	</g>
+	<g>
+		<rect x="10" y="10" class="st1" width="275.2" height="15"/>
+	</g>
+	<g>
+		<path class="st2" d="M10,10h275.2v15H10V10z"/>
+	</g>
+	<g>
+		<rect x="10" y="24" class="st1" width="688" height="418"/>
+	</g>
+	<g>
+		<path class="st2" d="M10,24h688v418H10V24z"/>
+	</g>
+	<g>
+		<g>
+			<path class="st2" d="M0,0"/>
+			<text transform="matrix(1 0 0 1 305.4911 38.5)" class="st3 st4">Service Layer</text>
+		</g>
+	</g>
+	<g>
+		<rect x="81" y="240" class="st0" width="230.5" height="146"/>
+	</g>
+	<g>
+		<rect x="74" y="233" class="st1" width="230.5" height="146"/>
+	</g>
+	<g>
+		<path class="st2" d="M74,233h230.5v146H74V233z"/>
+	</g>
+	<g>
+		<path class="st2" d="M278.5,250c0-5,4-9,9-9c5,0,9,4,9,9s-4,9-9,9C282.5,259,278.5,255,278.5,250z"/>
+	</g>
+	<g>
+		<path class="st2" d="M287.5,241l3-3"/>
+	</g>
+	<g>
+		<path class="st2" d="M287.5,241l3,3"/>
+	</g>
+	<g>
+		<path class="st2" d="M74,271h230.5"/>
+	</g>
+	<g>
+		<path class="st2" d="M74,281h230.5"/>
+	</g>
+	<g>
+		<g>
+			<path class="st2" d="M0,0"/>
+			<text transform="matrix(1 0 0 1 143.3207 244.5)" class="st5 st4">«control»</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 116.9313 259.5)" class="st3 st4">KickboardService</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 292.5)" class="st5 st4">+getAvailableKickboards()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 307.5)" class="st5 st4">+searchKickboards()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 322.5)" class="st5 st4">+registerKickboard()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 337.5)" class="st5 st4">+getKickboard()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 352.5)" class="st5 st4">+modifyKickboard()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 367.5)" class="st5 st4">+removeKickboard()</text>
+		</g>
+	</g>
+	<g>
+		<rect x="401" y="81" class="st0" width="241" height="161"/>
+	</g>
+	<g>
+		<rect x="394" y="74" class="st1" width="241" height="161"/>
+	</g>
+	<g>
+		<path class="st2" d="M394,74h241v161H394V74z"/>
+	</g>
+	<g>
+		<path class="st2" d="M609,91c0-5,4-9,9-9s9,4,9,9s-4,9-9,9S609,96,609,91z"/>
+	</g>
+	<g>
+		<path class="st2" d="M618,82l3-3"/>
+	</g>
+	<g>
+		<path class="st2" d="M618,82l3,3"/>
+	</g>
+	<g>
+		<path class="st2" d="M394,112h241"/>
+	</g>
+	<g>
+		<path class="st2" d="M394,122h241"/>
+	</g>
+	<g>
+		<g>
+			<path class="st2" d="M0,0"/>
+			<text transform="matrix(1 0 0 1 468.5507 85.5)" class="st5 st4">«control»</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 453.4711 100.5)" class="st3 st4">RentalService</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 133.5)" class="st5 st4">+getMemberRentals()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 148.5)" class="st6"><tspan x="0" y="0" class="st5 st4">+rentKickboard(): {</tspan><tspan x="143.3" y="0" class="st7 st4">수동</tspan><tspan x="166.9" y="0" class="st5 st4">TX}</tspan></text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 163.5)" class="st5 st4">+getReturnFromData()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 178.5)" class="st6"><tspan x="0" y="0" class="st5 st4">+returnKickboard(): {</tspan><tspan x="158.3" y="0" class="st7 st4">수동</tspan><tspan x="182" y="0" class="st5 st4">TX}</tspan></text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 193.5)" class="st5 st4">+completePayment()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 208.5)" class="st5 st4">+payFine()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 223.5)" class="st5 st4">+simulateConcurrentRental()</text>
+		</g>
+	</g>
+	<g>
+		<rect x="81" y="81" class="st0" width="232" height="144"/>
+	</g>
+	<g>
+		<rect x="74" y="74" class="st1" width="232" height="144"/>
+	</g>
+	<g>
+		<path class="st2" d="M74,74h232v144H74V74z"/>
+	</g>
+	<g>
+		<path class="st2" d="M280,91c0-5,4-9,9-9s9,4,9,9s-4,9-9,9S280,96,280,91z"/>
+	</g>
+	<g>
+		<path class="st2" d="M289,82l3-3"/>
+	</g>
+	<g>
+		<path class="st2" d="M289,82l3,3"/>
+	</g>
+	<g>
+		<path class="st2" d="M74,112h232"/>
+	</g>
+	<g>
+		<path class="st2" d="M74,122h232"/>
+	</g>
+	<g>
+		<g>
+			<path class="st2" d="M0,0"/>
+			<text transform="matrix(1 0 0 1 144.0708 85.5)" class="st5 st4">«control»</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 128.9911 100.5)" class="st3 st4">ReportService</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 133.5)" class="st5 st4">+getReports()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 148.5)" class="st6"><tspan x="0" y="0" class="st5 st4">+registerReport(): {</tspan><tspan x="150.8" y="0" class="st7 st4">수동</tspan><tspan x="174.5" y="0" class="st5 st4">TX}</tspan></text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 163.5)" class="st5 st4">+changeReportStatus()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 79 178.5)" class="st6"><tspan x="0" y="0" class="st5 st4">+removeReport(): {</tspan><tspan x="135.7" y="0" class="st7 st4">수동</tspan><tspan x="159.4" y="0" class="st5 st4"> TX}</tspan></text>
+		</g>
+	</g>
+	<g>
+		<rect x="401" y="257" class="st0" width="240" height="128"/>
+	</g>
+	<g>
+		<rect x="394" y="250" class="st1" width="240" height="128"/>
+	</g>
+	<g>
+		<path class="st2" d="M394,250h240v128H394V250z"/>
+	</g>
+	<g>
+		<path class="st2" d="M608,267c0-5,4-9,9-9s9,4,9,9s-4,9-9,9S608,272,608,267z"/>
+	</g>
+	<g>
+		<path class="st2" d="M617,258l3-3"/>
+	</g>
+	<g>
+		<path class="st2" d="M617,258l3,3"/>
+	</g>
+	<g>
+		<path class="st2" d="M394,288h240"/>
+	</g>
+	<g>
+		<path class="st2" d="M394,298h240"/>
+	</g>
+	<g>
+		<g>
+			<path class="st2" d="M0,0"/>
+			<text transform="matrix(1 0 0 1 468.0708 261.5)" class="st5 st4">«control»</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 430.3716 276.5)" class="st3 st4">KickboardController</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 309.5)" class="st5 st4">+listAvailable()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 324.5)" class="st5 st4">+manageKickboards()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 339.5)" class="st5 st4">+createKickboard()</text>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path d="M0,0"/>
+			<text transform="matrix(1 0 0 1 399 354.5)" class="st5 st4">+Operation1()</text>
+		</g>
+	</g>
+</g>
+</svg>

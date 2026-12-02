@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, 'rentals', '/rentals', ~{::main})}">
+<head><title>내 이용 내역</title></head>
+<body>
+<main>
+    <div class="page-heading">
+        <div>
+            <p class="step">이용 흐름 · 2 / 4</p>
+            <h1>내 이용 내역</h1>
+            <p><strong th:text="${currentMemberId}"></strong> 회원의 대여, 반납과 결제 상태를 확인하세요.</p>
+        </div>
+        <a class="button button-outline" th:href="@{/kickboards}">킥보드 찾기</a>
+    </div>
+    <section class="card" aria-labelledby="history-title">
+        <div class="card-header"><h2 id="history-title">대여 목록 <span class="count" th:text="${#lists.size(rentals)}">0</span></h2></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="내 이용 내역">
+            <table>
+                <thead><tr><th scope="col">대여번호 · 기기 ID</th><th scope="col">이용 일시</th><th scope="col">이용요금</th>
+                    <th scope="col">벌금</th><th scope="col">반납</th></tr></thead>
+                <tbody>
+                <tr th:each="rental : ${rentals}">
+                    <th scope="row">
+                        <span class="mono" th:text="|#${rental.rentalId}|"></span>
+                        <span class="subtext mono" th:text="${rental.deviceId}"></span>
+                    </th>
+                    <td>
+                        <span class="date" th:text="${rental.startTime == null ? '—' : #temporals.format(rental.startTime, 'yyyy.MM.dd HH:mm')}"></span>
+                        <span class="subtext date" th:if="${!rental.inProgress}" th:text="${#temporals.format(rental.endTime, 'yyyy.MM.dd HH:mm')}"></span>
+                        <span class="badge badge-blue" th:if="${rental.inProgress}">이용 중</span>
+                    </td>
+                    <td>
+                        <span class="amount" th:text="${rental.paymentAmount == null ? '—' : #numbers.formatInteger(rental.paymentAmount, 1, 'COMMA') + '원'}"></span>
+                        <span class="badge" th:if="${rental.paymentStatus != null}" th:data-status="${rental.paymentStatus}"
+                              th:text="${rental.paymentStatus}"></span>
+                        <th:block th:if="${rental.paymentId != null and rental.paymentStatus == '결제대기'}">
+                            <form th:replace="~{fragments/forms :: payment(${rental.paymentId}, ${rental.rentalId}, 'list')}"></form>
+                        </th:block>
+                    </td>
+                    <td>
+                        <span class="amount" th:text="${rental.fineAmount == null ? (rental.inProgress ? '—' : '없음') : #numbers.formatInteger(rental.fineAmount, 1, 'COMMA') + '원'}"></span>
+                        <span class="badge" th:if="${rental.fineId != null}"
+                              th:data-status="${rental.finePaidYn == '예' ? '납부완료' : '미납'}"
+                              th:text="${rental.finePaidYn == '예' ? '납부완료' : '미납'}"></span>
+                        <th:block th:if="${rental.fineId != null and rental.finePaidYn != '예'}">
+                            <form th:replace="~{fragments/forms :: fine(${rental.fineId}, ${rental.rentalId}, 'list')}"></form>
+                        </th:block>
+                    </td>
+                    <td>
+                        <a class="button button-small" th:if="${rental.returnable}"
+                           th:href="@{/rentals/{id}/return(id=${rental.rentalId})}">반납</a>
+                        <a class="button button-outline button-small" th:if="${!rental.inProgress}"
+                           th:href="@{/rentals/{id}/result(id=${rental.rentalId})}">결과보기</a>
+                        <div class="legacy" th:if="${rental.legacyPrebilled}">
+                            <span class="badge badge-amber">기존 샘플(결제행 기존재)</span>
+                            <small class="subtext">반납 시연은 새로 대여한 건에서 진행하세요.</small>
+                        </div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(rentals)}"><td colspan="5" class="empty">이 회원의 대여 내역이 없습니다.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

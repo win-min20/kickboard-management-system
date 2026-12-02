@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, active, path, content)">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">공유 킥보드 통합 관리 시스템</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="site-header">
+    <div class="container header-top">
+        <a class="brand" th:href="@{/kickboards}">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>공유 킥보드 통합 관리 시스템</span>
+        </a>
+        <form class="member-switch" method="post" th:action="@{/session/member}">
+            <input type="hidden" name="redirectUrl" th:value="${path}">
+            <label for="current-member">현재 회원</label>
+            <select id="current-member" name="memberId" required>
+                <option th:if="${currentMemberListed != true}" th:value="${currentMemberId ?: 'user01'}"
+                        th:text="${currentMemberId ?: 'user01'}" selected></option>
+                <option th:each="member : ${members}" th:value="${member.memberId}"
+                        th:text="|${member.name} (${member.memberId})|"
+                        th:selected="${member.memberId == currentMemberId}"></option>
+            </select>
+            <button type="submit" class="button button-outline button-small">변경</button>
+        </form>
+    </div>
+    <nav class="container site-nav" aria-label="주 메뉴">
+        <a th:href="@{/kickboards}" th:attr="aria-current=${active == 'find' ? 'page' : null}">킥보드 찾기</a>
+        <a th:href="@{/rentals}" th:attr="aria-current=${active == 'rentals' ? 'page' : null}">내 이용 내역</a>
+        <a th:href="@{/kickboards/manage}" th:attr="aria-current=${active == 'manage' ? 'page' : null}">킥보드 관리</a>
+        <a th:href="@{/reports}" th:attr="aria-current=${active == 'reports' ? 'page' : null}">신고 관리</a>
+        <a th:href="@{/rentals/concurrency}" th:attr="aria-current=${active == 'concurrency' ? 'page' : null}">동시 대여 테스트</a>
+    </nav>
+</header>
+<div class="container page" id="content">
+    <div class="alert alert-success flash" role="status" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error flash" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <main th:replace="${content}"></main>
+</div>
+</body>
+</html>
