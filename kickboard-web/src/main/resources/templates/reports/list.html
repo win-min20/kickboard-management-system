@@ -71,7 +71,12 @@
                         <option th:each="board : ${kickboards}" th:value="${board.deviceId}" th:text="|${board.deviceId} · ${board.modelName}|"></option>
                     </select>
                 </label>
-                <label class="full">신고유형 <input type="text" th:field="*{reportType}" maxlength="20" required></label>
+                <label class="full">신고유형
+                    <select th:field="*{reportType}" required>
+                        <option value="고장">고장</option>
+                        <option value="불법주차">불법주차</option>
+                    </select>
+                </label>
                 <label class="full">신고내용 <textarea th:field="*{content}" maxlength="1000" rows="5" required></textarea></label>
                 <div class="form-actions full"><button type="submit" class="button">등록</button></div>
             </form>
