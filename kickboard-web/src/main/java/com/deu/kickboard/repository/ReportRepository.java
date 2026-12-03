@@ -73,10 +73,9 @@ public class ReportRepository {
         } catch (SQLException e) {
             throw new DataAccessJdbcException("신고 목록을 조회하지 못했습니다.", e);
         }
-    }
 
     public long nextReportId(Connection conn) throws SQLException {
-        String sql = "SELECT NVL(MAX(신고번호), 0) + 1 FROM 신고관리";
+        String sql = "SELECT SEQ_REPORT_ID.NEXTVAL FROM DUAL";
         try (Statement statement = conn.createStatement();
              ResultSet rs = statement.executeQuery(sql)) {
             if (!rs.next()) {

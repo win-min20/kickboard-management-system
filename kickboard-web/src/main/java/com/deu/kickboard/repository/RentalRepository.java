@@ -70,7 +70,7 @@ public class RentalRepository {
     }
 
     public long nextRentalId(Connection conn) throws SQLException {
-        String sql = "SELECT NVL(MAX(대여번호), 0) + 1 FROM 대여이력";
+        String sql = "SELECT SEQ_RENTAL_ID.NEXTVAL FROM DUAL";
         try (Statement statement = conn.createStatement();
              ResultSet rs = statement.executeQuery(sql)) {
             if (!rs.next()) {
