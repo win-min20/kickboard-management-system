@@ -1,31 +1,31 @@
 --------------------------------------------------------
---  파일이 생성됨 - 목요일-12월-03-2026   
+--  파일이 생성됨 - 금요일-12월-04-2026   
 --------------------------------------------------------
 --------------------------------------------------------
 --  DDL for Sequence SEQ_MAINT_JOB
 --------------------------------------------------------
 
-   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_MAINT_JOB"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 18 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
+   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_MAINT_JOB"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 20 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
 --------------------------------------------------------
 --  DDL for Sequence SEQ_PAYMENT_NO
 --------------------------------------------------------
 
-   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_PAYMENT_NO"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 33 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
+   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_PAYMENT_NO"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 35 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
 --------------------------------------------------------
 --  DDL for Sequence SEQ_PENALTY_NO
 --------------------------------------------------------
 
-   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_PENALTY_NO"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 18 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
+   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_PENALTY_NO"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 19 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
 --------------------------------------------------------
 --  DDL for Sequence SEQ_RENTAL_ID
 --------------------------------------------------------
 
-   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_RENTAL_ID"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 37 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
+   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_RENTAL_ID"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 40 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
 --------------------------------------------------------
 --  DDL for Sequence SEQ_REPORT_ID
 --------------------------------------------------------
 
-   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_REPORT_ID"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 20 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
+   CREATE SEQUENCE  "C##KICKBOARD"."SEQ_REPORT_ID"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 22 NOCACHE  NOORDER  NOCYCLE  NOKEEP  NOSCALE  GLOBAL ;
 --------------------------------------------------------
 --  DDL for Table 개인회원
 --------------------------------------------------------
@@ -293,6 +293,7 @@ Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제�
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (28,30,1000,'신용카드','결제완료');
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (29,29,1900,null,'결제대기');
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (30,28,1900,'신용카드','결제완료');
+Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (33,33,86350,null,'결제대기');
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (1,1,2500,'신용카드','결제완료');
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (2,2,1500,'카카오페이','결제완료');
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (3,3,4000,'네이버페이','결제완료');
@@ -318,6 +319,7 @@ Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제�
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (24,24,0,null,'결제대기');
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (25,25,0,null,'결제대기');
 Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (26,26,0,null,'결제대기');
+Insert into C##KICKBOARD."결제내역" ("결제번호","대여번호","결제금액","결제수단","결제상태") values (34,38,1300,null,'결제대기');
 REM INSERTING into C##KICKBOARD."대여이력"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (27,'user05','KB-005',to_date('26/11/14','RR/MM/DD'),to_date('26/11/14','RR/MM/DD'),37.565812,126.975123,37.4982,127.027,0);
@@ -325,7 +327,7 @@ Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","�
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (30,'user01','KB-005',to_date('26/12/03','RR/MM/DD'),to_date('26/12/03','RR/MM/DD'),37.4982,127.027,37.4982,127.027,0);
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (31,'user05','KB-014',to_date('26/12/03','RR/MM/DD'),null,35.159412,129.162354,null,null,0);
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (32,'user05','KB-005',to_date('26/12/03','RR/MM/DD'),null,37.4982,127.027,null,null,0);
-Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (33,'user02','KB-004',to_date('26/12/03','RR/MM/DD'),null,35.120451,129.041235,null,null,0);
+Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (33,'user02','KB-004',to_date('26/12/03','RR/MM/DD'),to_date('26/12/03','RR/MM/DD'),35.120451,129.041235,35.1448,129.032,0);
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (29,'user02','KB-002',to_date('26/12/03','RR/MM/DD'),to_date('26/12/03','RR/MM/DD'),35.871142,128.601831,35.871142,128.601831,0);
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (1,'user01','KB-001',to_date('26/05/10','RR/MM/DD'),to_date('26/05/10','RR/MM/DD'),35.134511,129.102341,35.1412,129.1105,1.2);
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (2,'user02','KB-002',to_date('26/03/20','RR/MM/DD'),to_date('26/03/20','RR/MM/DD'),35.871142,128.601831,35.8655,128.595,0.8);
@@ -352,6 +354,8 @@ Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","�
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (24,'user24','KB-022',to_date('26/05/30','RR/MM/DD'),null,37.2636,127.0286,null,null,0);
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (25,'user25','KB-024',to_date('26/05/30','RR/MM/DD'),null,37.4563,126.7052,null,null,0);
 Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (26,'user26','KB-026',to_date('26/05/31','RR/MM/DD'),null,37.3943,127.1111,null,null,0);
+Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (38,'user01','KB-002',to_date('26/12/04','RR/MM/DD'),to_date('26/12/04','RR/MM/DD'),35.871142,128.601831,35.871142,128.601831,0);
+Insert into C##KICKBOARD."대여이력" ("대여번호","회원ID","기기ID","대여시작일시","대여종료일시","시작위도","시작경도","종료위도","종료경도","총이용거리") values (39,'user02','KB-004',to_date('26/12/04','RR/MM/DD'),null,35.1448,129.032,null,null,0);
 REM INSERTING into C##KICKBOARD."등급정책"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."등급정책" ("등급명","할인율","우선예약권한") values ('그린',0,'아니요');
@@ -361,6 +365,7 @@ Insert into C##KICKBOARD."등급정책" ("등급명","할인율","우선예약�
 REM INSERTING into C##KICKBOARD."벌금부과"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."벌금부과" ("벌금번호","대여번호","구역ID","부과일시","최종벌금액","납부여부") values (16,27,'ZONE01',to_date('26/11/14','RR/MM/DD'),10000,'아니요');
+Insert into C##KICKBOARD."벌금부과" ("벌금번호","대여번호","구역ID","부과일시","최종벌금액","납부여부") values (18,33,'ZONE01',to_date('26/12/03','RR/MM/DD'),10000,'아니요');
 Insert into C##KICKBOARD."벌금부과" ("벌금번호","대여번호","구역ID","부과일시","최종벌금액","납부여부") values (1,1,'ZONE01',to_date('26/05/10','RR/MM/DD'),10000,'예');
 Insert into C##KICKBOARD."벌금부과" ("벌금번호","대여번호","구역ID","부과일시","최종벌금액","납부여부") values (3,3,'ZONE03',to_date('26/05/12','RR/MM/DD'),15000,'아니요');
 Insert into C##KICKBOARD."벌금부과" ("벌금번호","대여번호","구역ID","부과일시","최종벌금액","납부여부") values (6,6,'ZONE10',to_date('26/05/15','RR/MM/DD'),5000,'아니요');
@@ -386,6 +391,7 @@ Insert into C##KICKBOARD."신고관리" ("신고번호","회원ID","기기ID","�
 Insert into C##KICKBOARD."신고관리" ("신고번호","회원ID","기기ID","신고유형","신고내용","처리상태","신고일시") values (14,'user14','KB-014','기능불량','엑셀 가속 레버가 뻑뻑해서 잘 안 움직입니다.','처리중',to_date('26/01/15','RR/MM/DD'));
 Insert into C##KICKBOARD."신고관리" ("신고번호","회원ID","기기ID","신고유형","신고내용","처리상태","신고일시") values (15,'user15','KB-015','불법주차','지하철역 엘리베이터 입구를 막아서 주차됨','완료',to_date('26/05/21','RR/MM/DD'));
 Insert into C##KICKBOARD."신고관리" ("신고번호","회원ID","기기ID","신고유형","신고내용","처리상태","신고일시") values (16,'user16','KB-016','배터리위험','하부 배터리 케이스 팩이 심하게 긁히고 찌그러짐','접수',to_date('26/05/22','RR/MM/DD'));
+Insert into C##KICKBOARD."신고관리" ("신고번호","회원ID","기기ID","신고유형","신고내용","처리상태","신고일시") values (21,'user01','KB-009','고장','고장','접수',to_date('26/12/04','RR/MM/DD'));
 REM INSERTING into C##KICKBOARD."신고사진"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."신고사진" ("사진ID","신고번호","사진URL") values ('P_IMG01',1,'/images/report/crosswalk_blocking_01.jpg');
@@ -443,7 +449,7 @@ Insert into C##KICKBOARD."정비부품" ("부품코드","부품명","단가","�
 Insert into C##KICKBOARD."정비부품" ("부품코드","부품명","단가","재고수량") values ('P13','BLDC 구동 모터(350W)',95000,20);
 Insert into C##KICKBOARD."정비부품" ("부품코드","부품명","단가","재고수량") values ('P14','메인보드 제어 컨트롤러',55000,40);
 Insert into C##KICKBOARD."정비부품" ("부품코드","부품명","단가","재고수량") values ('P15','속도 표시용 LCD 계기판',28000,55);
-Insert into C##KICKBOARD."정비부품" ("부품코드","부품명","단가","재고수량") values ('P16','스핀들 잠금 고정 볼트 세트',1500,1000);
+Insert into C##KICKBOARD."정비부품" ("부품코드","부품명","단가","재고수량") values ('P16','스핀들 잠금 고정 볼트 세트',1500,999);
 REM INSERTING into C##KICKBOARD."정비부품사용"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."정비부품사용" ("작업번호","기기ID","부품코드","사용수량") values (1,'KB-001','P01',1);
@@ -465,6 +471,7 @@ Insert into C##KICKBOARD."정비부품사용" ("작업번호","기기ID","부품
 Insert into C##KICKBOARD."정비부품사용" ("작업번호","기기ID","부품코드","사용수량") values (14,'KB-014','P14',1);
 Insert into C##KICKBOARD."정비부품사용" ("작업번호","기기ID","부품코드","사용수량") values (15,'KB-015','P13',1);
 Insert into C##KICKBOARD."정비부품사용" ("작업번호","기기ID","부품코드","사용수량") values (16,'KB-016','P16',2);
+Insert into C##KICKBOARD."정비부품사용" ("작업번호","기기ID","부품코드","사용수량") values (19,'KB-009','P16',1);
 REM INSERTING into C##KICKBOARD."정비작업"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."정비작업" ("작업번호","기기ID","작업일시","작업유형","소요시간") values (17,'KB-002',to_date('26/12/03','RR/MM/DD'),'고장수리',60);
@@ -484,6 +491,7 @@ Insert into C##KICKBOARD."정비작업" ("작업번호","기기ID","작업일시
 Insert into C##KICKBOARD."정비작업" ("작업번호","기기ID","작업일시","작업유형","소요시간") values (14,'KB-014',to_date('26/01/16','RR/MM/DD'),'정기점검',30);
 Insert into C##KICKBOARD."정비작업" ("작업번호","기기ID","작업일시","작업유형","소요시간") values (15,'KB-015',to_date('26/05/22','RR/MM/DD'),'모터정비',75);
 Insert into C##KICKBOARD."정비작업" ("작업번호","기기ID","작업일시","작업유형","소요시간") values (16,'KB-016',to_date('26/05/23','RR/MM/DD'),'전체오버홀',120);
+Insert into C##KICKBOARD."정비작업" ("작업번호","기기ID","작업일시","작업유형","소요시간") values (19,'KB-009',to_date('26/12/04','RR/MM/DD'),'고장수리',60);
 REM INSERTING into C##KICKBOARD."주차금지구역"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."주차금지구역" ("구역ID","구역명","중심위도","중심경도","반경","위험등급","기본벌금액") values ('ZONE01','강남역 10번출구 앞 버스정류장',37.4982,127.027,15,'상',10000);
@@ -505,14 +513,14 @@ Insert into C##KICKBOARD."주차금지구역" ("구역ID","구역명","중심위
 REM INSERTING into C##KICKBOARD."킥보드"
 SET DEFINE OFF;
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-001','지쿠',to_date('22/12/01','RR/MM/DD'),310,12,35.134511,129.102341,'정비중');
-Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-002','스윙',to_date('25/03/15','RR/MM/DD'),85.2,65,35.871142,128.601831,'고장');
+Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-002','스윙',to_date('25/03/15','RR/MM/DD'),85.2,65,35.871142,128.601831,'대여가능');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-003','킥고잉',to_date('23/03/01','RR/MM/DD'),2450.8,10,35.174201,129.078234,'고장');
-Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-004','스윙',to_date('24/03/18','RR/MM/DD'),45.2,78,35.120451,129.041235,'대여중');
+Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-004','스윙',to_date('24/03/18','RR/MM/DD'),45.2,78,35.1448,129.032,'대여중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-005','지쿠',to_date('25/01/10','RR/MM/DD'),340.2,80,37.4982,127.027,'대여중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-006','스윙',to_date('25/04/01','RR/MM/DD'),15,19,37.512341,127.058922,'정비중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-007','킥고잉',to_date('24/06/20','RR/MM/DD'),890.5,32,36.32145,127.41235,'대여중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-008','지쿠',to_date('20/01/15','RR/MM/DD'),610.5,25,35.85412,128.54231,'고장');
-Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-009','씽씽',to_date('25/11/10','RR/MM/DD'),150.5,95,37.551203,126.924812,'대여가능');
+Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-009','씽씽',to_date('25/11/10','RR/MM/DD'),150.5,95,37.551203,126.924812,'고장');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-010','지쿠',to_date('23/02/01','RR/MM/DD'),580.4,0,37.498214,127.026451,'정비중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-011','지쿠',to_date('25/08/12','RR/MM/DD'),420.1,55,35.201452,129.091245,'대여중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-012','킥고잉',to_date('24/05/10','RR/MM/DD'),1420,40,37.54512,127.04231,'고장');
@@ -520,7 +528,7 @@ Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-014','스윙',to_date('21/03/15','RR/MM/DD'),210.7,45,35.159412,129.162354,'대여중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-015','씽씽',to_date('24/07/15','RR/MM/DD'),750.8,5,36.350811,127.38421,'정비중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-016','씽씽',to_date('23/04/15','RR/MM/DD'),3100.2,0,37.491204,127.009432,'고장');
-Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-017','씽씽',to_date('23/01/10','RR/MM/DD'),150,88,37.5665,126.978,'대여중');
+Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-017','씽씽',to_date('23/01/10','RR/MM/DD'),150,49,37.5665,126.978,'대여가능');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-018','지쿠',to_date('23/02/15','RR/MM/DD'),220,45,35.1796,129.0756,'대여중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-019','빔',to_date('23/03/20','RR/MM/DD'),85,92,37.4979,127.0276,'대여중');
 Insert into C##KICKBOARD."킥보드" ("기기ID","모델명","제조일자","누적주행거리","배터리잔량","위도","경도","기기상태") values ('KB-021','킥고잉',to_date('23/05/12','RR/MM/DD'),50,100,36.3504,127.3845,'대여중');
@@ -562,6 +570,34 @@ FOR EACH ROW
 END;
 /
 ALTER TRIGGER "C##KICKBOARD"."TRG_KICKBOARD_BROKEN" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger TRG_MAINT_PART_ASSIGN
+--------------------------------------------------------
+
+  CREATE OR REPLACE NONEDITIONABLE TRIGGER "C##KICKBOARD"."TRG_MAINT_PART_ASSIGN" 
+AFTER INSERT ON 정비작업
+FOR EACH ROW
+ WHEN (NEW.작업유형 = '고장수리') BEGIN
+    INSERT INTO 정비부품사용 (작업번호, 기기ID, 부품코드, 사용수량)
+    VALUES (:NEW.작업번호, :NEW.기기ID, 'P16', 1);
+END;
+/
+ALTER TRIGGER "C##KICKBOARD"."TRG_MAINT_PART_ASSIGN" ENABLE;
+--------------------------------------------------------
+--  DDL for Trigger TRG_PART_STOCK_DEDUCT
+--------------------------------------------------------
+
+  CREATE OR REPLACE NONEDITIONABLE TRIGGER "C##KICKBOARD"."TRG_PART_STOCK_DEDUCT" 
+AFTER INSERT ON 정비부품사용
+FOR EACH ROW
+BEGIN
+    UPDATE 정비부품
+       SET 재고수량 = 재고수량 - :NEW.사용수량
+     WHERE 부품코드 = :NEW.부품코드
+       AND 재고수량 >= :NEW.사용수량;
+END;
+/
+ALTER TRIGGER "C##KICKBOARD"."TRG_PART_STOCK_DEDUCT" ENABLE;
 --------------------------------------------------------
 --  DDL for Trigger TRG_REPORT_BREAKDOWN
 --------------------------------------------------------
